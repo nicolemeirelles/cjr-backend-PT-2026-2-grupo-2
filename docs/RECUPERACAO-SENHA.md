@@ -9,8 +9,12 @@ Configure no ambiente do backend:
 | `FRONTEND_URL` | Origem do frontend; HTTPS em produção |
 | `RESEND_API_KEY` | Chave do serviço de envio |
 | `MAIL_FROM` | Remetente autorizado no serviço, como `Stock.io <acesso@seu-dominio.com>` |
+| `MAIL_PROVIDER` | `resend` (padrão) ou `brevo` |
+| `BREVO_API_KEY` | Chave da Brevo quando `MAIL_PROVIDER=brevo` |
 
 O remetente precisa pertencer a um domínio verificado no Resend. A chave fica somente no backend. Sem essas configurações a API retorna 503, sem afirmar que enviou um e-mail. Referência: [envio de e-mails](https://resend.com/docs/api-reference/emails/send-email).
+
+Para usar Brevo, configure `MAIL_PROVIDER=brevo`, `BREVO_API_KEY` e `MAIL_FROM` com um remetente validado na conta. A Brevo oferece substituição do domínio de envio para endereços gratuitos ou domínios não autenticados; essa opção permite iniciar sem comprar domínio, com as limitações do provedor. O endereço exibido ao destinatário pode ser substituído pelo domínio da Brevo. Referências: [API transacional](https://developers.brevo.com/reference/send-transac-email) e [autenticação do remetente](https://help.brevo.com/hc/pt/articles/16045394674066-Solu%C3%A7%C3%A3o-de-problemas-Autentica%C3%A7%C3%A3o-de-dom%C3%ADnio).
 
 `POST /auth/forgot-password` recebe `{ "email": "pessoa@example.com" }`. A resposta de sucesso é igual para contas existentes, desconhecidas e solicitações repetidas em menos de um minuto. O limite de reenvio por conta é persistido no PostgreSQL. Instalações públicas também devem aplicar limite de requisições por IP no proxy de entrada.
 
